@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 8 | Weather &amp; Forecast Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Weather &amp; Forecast Dashboard</h1>
+      <p>Asynchronous JavaScript (Fetch API, async/await) with live search, city presets, and offline fallback</p>
+    </header>
+
+    <section class="panel">
+      <form id="searchForm" class="search-form">
+        <div class="field">
+          <label for="cityInput">Search City</label>
+          <input id="cityInput" type="text" placeholder="e.g. Karachi, Lahore, Islamabad, London">
+        </div>
+        <button type="submit" id="searchBtn" class="btn btn-primary">Get Weather</button>
+      </form>
+
+      <div class="presets" aria-label="Quick Cities">
+        <button type="button" class="chip" data-city="Karachi">Karachi</button>
+        <button type="button" class="chip" data-city="Lahore">Lahore</button>
+        <button type="button" class="chip" data-city="Islamabad">Islamabad</button>
+        <button type="button" class="chip" data-city="Dubai">Dubai</button>
+        <button type="button" class="chip" data-city="London">London</button>
+      </div>
+
+      <div id="statusBox" class="status-box" role="status"></div>
+    </section>
+
+    <section id="weatherSection" class="panel hidden">
+      <div class="current-header">
+        <div>
+          <h2 id="cityTitle">--</h2>
+          <p id="conditionText" class="muted">--</p>
+        </div>
+        <div class="temp-display">
+          <span id="tempValue">--°C</span>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span>Feels Like</span>
+          <strong id="feelsLike">--°C</strong>
+        </div>
+        <div class="metric-card">
+          <span>Humidity</span>
+          <strong id="humidity">--%</strong>
+        </div>
+        <div class="metric-card">
+          <span>Wind Speed</span>
+          <strong id="windSpeed">-- km/h</strong>
+        </div>
+      </div>
+
+      <h3 class="section-subtitle">Upcoming Forecast</h3>
+      <div id="forecastGrid" class="forecast-grid"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
